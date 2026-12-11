@@ -36,9 +36,17 @@ def test_rendement_futur():
     cible_5j_autre = lb.rendement_futur(fausse_data2)
     
     pd.testing.assert_series_equal(cible_5j.iloc[:35],cible_5j_autre.iloc[:35])
-    assert pd.isna(cible_5j[55:]).all()
+
+    assert pd.isna(cible_5j[len(cible_5j)-5:]).all()
+    assert pd.isna(cible_5j_autre[len(cible_5j_autre)-5:]).all()
+
     assert pd.notna(cible_5j[:55]).all()
+    assert pd.notna(cible_5j_autre[:55]).all()
+
+    assert (len(cible_5j) == 60)
+    assert (len(cible_5j_autre) == 60)
+
     assert(pt.approx(cible_5j.iloc[0]) == 0.04)
+
     for i in range(35,55):
-        with pt.raises(AssertionError):
-            assert(cible_5j.iloc[i] == cible_5j_autre.iloc[i])
+        assert(cible_5j.iloc[i] != cible_5j_autre.iloc[i])
