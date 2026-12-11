@@ -29,4 +29,5 @@ def mettre_a_jour_donnees(tickers : list[str])->None:
             cible = yf.download(ticker, start=date5ans, auto_adjust=True)
             if isinstance(cible.columns, pd.MultiIndex):
                 cible.columns = cible.columns.get_level_values(0)
-            cible.to_parquet(chemin)
+            if not cible.empty:
+                cible.to_parquet(chemin)
