@@ -31,15 +31,15 @@ fausse_data2 = pd.DataFrame(
 
 def test_lookahead():
 
-    rendement1 = ft.rendement_1J(fausse_data1)
-    rendement5 = ft.rendement_5J(fausse_data1)
-    rendement30 = ft.rendement_30J(fausse_data1)
+    rendement1 = ft.rendement(fausse_data1,1)
+    rendement5 = ft.rendement(fausse_data1,5)
+    rendement30 = ft.rendement(fausse_data1,30)
     ecart_type = ft.ecart_type_glissant(fausse_data1)
     z_score = ft.z_score_glissant(fausse_data1)
 
-    autre_redement1 = ft.rendement_1J(fausse_data2)
-    autre_redement5 = ft.rendement_5J(fausse_data2)
-    autre_redement30 = ft.rendement_30J(fausse_data2)
+    autre_redement1 = ft.rendement(fausse_data2,1)
+    autre_redement5 = ft.rendement(fausse_data2,5)
+    autre_redement30 = ft.rendement(fausse_data2,30)
     autre_ecart_type = ft.ecart_type_glissant(fausse_data2)
     autre_z_score = ft.z_score_glissant(fausse_data2)
 

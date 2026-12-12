@@ -12,7 +12,7 @@ fausse_data = pd.DataFrame(
     index=dates
 )
 
-fausse_data_backup = fausse_data.copy
+fausse_data_backup = fausse_data.copy()
 
 debut_train = pd.to_datetime(["2020-01-01", "2020-01-01", "2020-01-01"])
 fin_train = pd.to_datetime(["2022-12-23", "2023-12-22", "2024-12-24"])

@@ -32,8 +32,8 @@ fausse_data2 = pd.DataFrame(
 
 def test_rendement_futur():
     
-    cible_5j = lb.rendement_futur(fausse_data1)
-    cible_5j_autre = lb.rendement_futur(fausse_data2)
+    cible_5j = lb.rendement_futur(fausse_data1,5)
+    cible_5j_autre = lb.rendement_futur(fausse_data2,5)
     
     pd.testing.assert_series_equal(cible_5j.iloc[:35],cible_5j_autre.iloc[:35])
 
