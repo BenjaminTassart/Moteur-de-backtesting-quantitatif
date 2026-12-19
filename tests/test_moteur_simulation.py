@@ -29,10 +29,10 @@ def test_moteur_simulation():
     resultat3 = [1000 , 1000 , 1000 , 1000]
     resultat4 = [1000 , 1000 , 1000 , 1000]
 
-    performance1 = ms.calcul_perdormance(fausse_data,frais_marche_pourcentage,frais_marche_somme,signal1,somme_argent)
-    performance2 = ms.calcul_perdormance(fausse_data,frais_marche_pourcentage,frais_marche_somme,signal2,somme_argent)
-    performance3 = ms.calcul_perdormance(fausse_data,frais_marche_pourcentage,frais_marche_somme,signal3,somme_argent)
-    performance4 = ms.calcul_perdormance(fausse_data,frais_marche_pourcentage,frais_marche_somme,signal4,somme_argent)
+    performance1 = ms.calcul_performance(fausse_data,frais_marche_pourcentage,frais_marche_somme,signal1,somme_argent)
+    performance2 = ms.calcul_performance(fausse_data,frais_marche_pourcentage,frais_marche_somme,signal2,somme_argent)
+    performance3 = ms.calcul_performance(fausse_data,frais_marche_pourcentage,frais_marche_somme,signal3,somme_argent)
+    performance4 = ms.calcul_performance(fausse_data,frais_marche_pourcentage,frais_marche_somme,signal4,somme_argent)
 
     assert len(performance1) == len(performance2) == len(performance3) == len(performance4) == 4    
 

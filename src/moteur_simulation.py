@@ -1,6 +1,6 @@
 from . import features as ft
 
-def calcul_perdormance(data,frais_marche_pourcentage,frais_marche_somme,signaux,somme_argent):
+def calcul_performance(data,frais_marche_pourcentage,frais_marche_somme,signaux,somme_argent):
     
     rendement_1J = ft.rendement(data,1)
     entrer = 0
