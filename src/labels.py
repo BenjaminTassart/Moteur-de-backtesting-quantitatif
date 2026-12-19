@@ -1,9 +1,9 @@
 import pandas as pd
 
-def rendement_futur(data,nb_jour_sp):
-    data_copy = data.copy()
-    data_copy["cible xj"] = float("Nan")
-    for i in range(len(data_copy)-nb_jour_sp):
-        cible_xj = (data_copy["Close"].iloc[i+nb_jour_sp] / data_copy["Close"].iloc[i]) - 1
-        data_copy.loc[data.index[i],"cible xj"] = cible_xj
-    return data_copy["cible xj"]
+def calculer_rendements_futurs(cours,horizon_seances):
+    cours_avec_cible = cours.copy()
+    cours_avec_cible["cible xj"] = float("Nan")
+    for indice_seance in range(len(cours_avec_cible)-horizon_seances):
+        rendement_a_horizon = (cours_avec_cible["Close"].iloc[indice_seance+horizon_seances] / cours_avec_cible["Close"].iloc[indice_seance]) - 1
+        cours_avec_cible.loc[cours.index[indice_seance],"cible xj"] = rendement_a_horizon
+    return cours_avec_cible["cible xj"]

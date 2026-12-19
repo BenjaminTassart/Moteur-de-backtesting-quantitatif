@@ -5,7 +5,7 @@ from math import sqrt
 
 def ratio_sharpe(data,taux_sans_risque,frais_marche_pourcentage,frais_marche_somme,signaux,somme_argent):
 
-    liste_somme = ms.calcul_performance(data,frais_marche_pourcentage,frais_marche_somme,signaux,somme_argent) 
+    liste_somme = ms.simuler_evolution_capital(data,frais_marche_pourcentage,frais_marche_somme,signaux,somme_argent) 
 
     validation = True
     for element in liste_somme:
@@ -33,7 +33,7 @@ def ratio_sharpe(data,taux_sans_risque,frais_marche_pourcentage,frais_marche_som
 def drawdown_max(data,frais_marche_pourcentage,frais_marche_somme,signaux,somme_argent):
 
     baisse_max = 0
-    perf = ms.calcul_performance(data,frais_marche_pourcentage,frais_marche_somme,signaux,somme_argent)
+    perf = ms.simuler_evolution_capital(data,frais_marche_pourcentage,frais_marche_somme,signaux,somme_argent)
     max_somme = somme_argent
 
     for element in perf:

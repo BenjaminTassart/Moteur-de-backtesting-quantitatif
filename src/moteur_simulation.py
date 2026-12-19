@@ -1,40 +1,40 @@
 from . import features as ft
 
-def calcul_performance(data,frais_marche_pourcentage,frais_marche_somme,signaux,somme_argent):
+def simuler_evolution_capital(cours,taux_frais,frais_fixes,signaux,capital):
     
-    rendement_1J = ft.rendement(data,1)
-    entrer = 0
-    changement = False
-    fin_de_sceances = []
+    rendements_journaliers = ft.calculer_rendements(cours,1)
+    en_position = 0
+    frais_en_attente = False
+    capital_par_seance = []
 
-    for i in range(len(signaux)):
+    for indice_seance in range(len(signaux)):
 
-        if signaux[i] == 1 and entrer == 0 :
-            if changement :
-                somme_argent = (somme_argent - frais_marche_somme) * (1 - frais_marche_pourcentage)        
-            entrer = 1
-            changement = True
-            fin_de_sceances.append(somme_argent)
+        if signaux[indice_seance] == 1 and en_position == 0 :
+            if frais_en_attente :
+                capital = (capital - frais_fixes) * (1 - taux_frais)        
+            en_position = 1
+            frais_en_attente = True
+            capital_par_seance.append(capital)
 
-        elif signaux[i] == 1 and entrer == 1 :
-            if changement:
-                changement = False
-                somme_argent = (somme_argent - frais_marche_somme) * (1 - frais_marche_pourcentage)
-            somme_argent = somme_argent * (1 + rendement_1J["rendement"].iloc[i])
-            fin_de_sceances.append(somme_argent)
+        elif signaux[indice_seance] == 1 and en_position == 1 :
+            if frais_en_attente:
+                frais_en_attente = False
+                capital = (capital - frais_fixes) * (1 - taux_frais)
+            capital = capital * (1 + rendements_journaliers["rendement"].iloc[indice_seance])
+            capital_par_seance.append(capital)
 
-        elif signaux[i] == 0 and entrer == 1 :
-            somme_argent = somme_argent  * (1 + rendement_1J["rendement"].iloc[i])
-            if changement :
-                somme_argent = (somme_argent - frais_marche_somme) * (1 - frais_marche_pourcentage)
-            entrer = 0 
-            changement = True
-            fin_de_sceances.append(somme_argent)
+        elif signaux[indice_seance] == 0 and en_position == 1 :
+            capital = capital  * (1 + rendements_journaliers["rendement"].iloc[indice_seance])
+            if frais_en_attente :
+                capital = (capital - frais_fixes) * (1 - taux_frais)
+            en_position = 0 
+            frais_en_attente = True
+            capital_par_seance.append(capital)
 
-        elif signaux[i] == 0 and entrer == 0 :
-            if changement:
-                changement = False
-                somme_argent = (somme_argent - frais_marche_somme) * (1 - frais_marche_pourcentage)
-            fin_de_sceances.append(somme_argent)
+        elif signaux[indice_seance] == 0 and en_position == 0 :
+            if frais_en_attente:
+                frais_en_attente = False
+                capital = (capital - frais_fixes) * (1 - taux_frais)
+            capital_par_seance.append(capital)
 
-    return fin_de_sceances
+    return capital_par_seance

@@ -2,7 +2,7 @@ import src.labels as lb
 import pandas as pd
 import pytest as pt
 
-fausse_data1 = pd.DataFrame(
+cours_reference = pd.DataFrame(
     {
         "Close": [
             100, 102, 101, 103, 105, 104, 102, 106, 108, 107,
@@ -16,7 +16,7 @@ fausse_data1 = pd.DataFrame(
     index=pd.bdate_range("2026-01-05", periods=60)
 )
 
-fausse_data2 = pd.DataFrame(
+cours_futurs_modifies = pd.DataFrame(
     {
         "Close": [
             100, 102, 101, 103, 105, 104, 102, 106, 108, 107,
@@ -32,21 +32,21 @@ fausse_data2 = pd.DataFrame(
 
 def test_rendement_futur():
     
-    cible_5j = lb.rendement_futur(fausse_data1,5)
-    cible_5j_autre = lb.rendement_futur(fausse_data2,5)
+    rendements_futurs_reference = lb.calculer_rendements_futurs(cours_reference,5)
+    rendements_futurs_modifies = lb.calculer_rendements_futurs(cours_futurs_modifies,5)
     
-    pd.testing.assert_series_equal(cible_5j.iloc[:35],cible_5j_autre.iloc[:35])
+    pd.testing.assert_series_equal(rendements_futurs_reference.iloc[:35],rendements_futurs_modifies.iloc[:35])
 
-    assert pd.isna(cible_5j[len(cible_5j)-5:]).all()
-    assert pd.isna(cible_5j_autre[len(cible_5j_autre)-5:]).all()
+    assert pd.isna(rendements_futurs_reference[len(rendements_futurs_reference)-5:]).all()
+    assert pd.isna(rendements_futurs_modifies[len(rendements_futurs_modifies)-5:]).all()
 
-    assert pd.notna(cible_5j[:55]).all()
-    assert pd.notna(cible_5j_autre[:55]).all()
+    assert pd.notna(rendements_futurs_reference[:55]).all()
+    assert pd.notna(rendements_futurs_modifies[:55]).all()
 
-    assert (len(cible_5j) == 60)
-    assert (len(cible_5j_autre) == 60)
+    assert (len(rendements_futurs_reference) == 60)
+    assert (len(rendements_futurs_modifies) == 60)
 
-    assert(pt.approx(cible_5j.iloc[0]) == 0.04)
+    assert(pt.approx(rendements_futurs_reference.iloc[0]) == 0.04)
 
-    for i in range(35,55):
-        assert(cible_5j.iloc[i] != cible_5j_autre.iloc[i])
+    for indice_seance in range(35,55):
+        assert(rendements_futurs_reference.iloc[indice_seance] != rendements_futurs_modifies.iloc[indice_seance])
