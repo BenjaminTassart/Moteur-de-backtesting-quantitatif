@@ -1,7 +1,7 @@
 import src.features as ft
 import pandas as pd
 
-fausse_data1 = pd.DataFrame(
+cours_reference = pd.DataFrame(
     {
         "Close": [
             100, 102, 101, 103, 105, 104, 102, 106, 108, 107,
@@ -15,7 +15,7 @@ fausse_data1 = pd.DataFrame(
     index=pd.bdate_range("2026-01-05", periods=60)
 )
 
-fausse_data2 = pd.DataFrame(
+cours_futurs_modifies = pd.DataFrame(
     {
         "Close": [
             100, 102, 101, 103, 105, 104, 102, 106, 108, 107,
@@ -31,20 +31,20 @@ fausse_data2 = pd.DataFrame(
 
 def test_lookahead():
 
-    rendement1 = ft.rendement(fausse_data1,1)
-    rendement5 = ft.rendement(fausse_data1,5)
-    rendement30 = ft.rendement(fausse_data1,30)
-    ecart_type = ft.ecart_type_glissant(fausse_data1)
-    z_score = ft.z_score_glissant(fausse_data1)
+    rendements_1j = ft.calculer_rendements(cours_reference,1)
+    rendements_5j = ft.calculer_rendements(cours_reference,5)
+    rendements_30j = ft.calculer_rendements(cours_reference,30)
+    ecart_type = ft.calculer_ecart_type_glissant(cours_reference)
+    z_score = ft.calculer_z_score_glissant(cours_reference)
 
-    autre_redement1 = ft.rendement(fausse_data2,1)
-    autre_redement5 = ft.rendement(fausse_data2,5)
-    autre_redement30 = ft.rendement(fausse_data2,30)
-    autre_ecart_type = ft.ecart_type_glissant(fausse_data2)
-    autre_z_score = ft.z_score_glissant(fausse_data2)
+    rendements_1j_modifies = ft.calculer_rendements(cours_futurs_modifies,1)
+    rendements_5j_modifies = ft.calculer_rendements(cours_futurs_modifies,5)
+    rendements_30j_modifies = ft.calculer_rendements(cours_futurs_modifies,30)
+    ecart_type_modifie = ft.calculer_ecart_type_glissant(cours_futurs_modifies)
+    z_score_modifie = ft.calculer_z_score_glissant(cours_futurs_modifies)
 
-    pd.testing.assert_frame_equal(rendement1.iloc[:40],autre_redement1.iloc[:40])
-    pd.testing.assert_frame_equal(rendement5.iloc[:40],autre_redement5.iloc[:40])
-    pd.testing.assert_frame_equal(rendement30.iloc[:40],autre_redement30.iloc[:40])
-    pd.testing.assert_series_equal(ecart_type.iloc[:40],autre_ecart_type.iloc[:40])
-    pd.testing.assert_series_equal(z_score.iloc[:40],autre_z_score.iloc[:40])
+    pd.testing.assert_frame_equal(rendements_1j.iloc[:40],rendements_1j_modifies.iloc[:40])
+    pd.testing.assert_frame_equal(rendements_5j.iloc[:40],rendements_5j_modifies.iloc[:40])
+    pd.testing.assert_frame_equal(rendements_30j.iloc[:40],rendements_30j_modifies.iloc[:40])
+    pd.testing.assert_series_equal(ecart_type.iloc[:40],ecart_type_modifie.iloc[:40])
+    pd.testing.assert_series_equal(z_score.iloc[:40],z_score_modifie.iloc[:40])

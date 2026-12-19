@@ -1,30 +1,30 @@
 import pandas as pd
 
 
-def validation(data,nb_jour_sp):
+def creer_fenetres_validation(cours,horizon_seances):
     annees = []
-    for date in data.index:
-        if date.year not in annees:
-            annees.append(date.year)
+    for date_seance in cours.index:
+        if date_seance.year not in annees:
+            annees.append(date_seance.year)
     annees.sort()
 
     nb_annees_test = len(annees) - 3
     nb_annees_entrainement = len(annees) - nb_annees_test
-    decoupage = []
+    fenetres_validation = []
 
-    for i in range(nb_annees_test):
-        j = 0
-        couplet = []
-        while(data.index[j+nb_jour_sp].year != annees[nb_annees_entrainement + i]):
-            j += 1
-        couplet.append(pd.DataFrame(data.index[:j]))
-        if (len(annees) - 1 <= i + nb_annees_entrainement):
-            couplet.append(pd.DataFrame(data.index[j+nb_jour_sp:len(data.index)]))
+    for indice_annee_test in range(nb_annees_test):
+        fin_entrainement = 0
+        fenetre_entrainement_test = []
+        while(cours.index[fin_entrainement+horizon_seances].year != annees[nb_annees_entrainement + indice_annee_test]):
+            fin_entrainement += 1
+        fenetre_entrainement_test.append(pd.DataFrame(cours.index[:fin_entrainement]))
+        if (len(annees) - 1 <= indice_annee_test + nb_annees_entrainement):
+            fenetre_entrainement_test.append(pd.DataFrame(cours.index[fin_entrainement+horizon_seances:len(cours.index)]))
         else : 
-            x = j
-            while(len(data.index) > x+nb_jour_sp and data.index[x+nb_jour_sp].year != annees[nb_annees_entrainement + i + 1]):
-                x += 1
-            couplet.append(pd.DataFrame(data.index[j+nb_jour_sp:x+nb_jour_sp]))
-        decoupage.append(couplet)
+            fin_test_avant_decalage = fin_entrainement
+            while(len(cours.index) > fin_test_avant_decalage+horizon_seances and cours.index[fin_test_avant_decalage+horizon_seances].year != annees[nb_annees_entrainement + indice_annee_test + 1]):
+                fin_test_avant_decalage += 1
+            fenetre_entrainement_test.append(pd.DataFrame(cours.index[fin_entrainement+horizon_seances:fin_test_avant_decalage+horizon_seances]))
+        fenetres_validation.append(fenetre_entrainement_test)
         
-    return decoupage
+    return fenetres_validation

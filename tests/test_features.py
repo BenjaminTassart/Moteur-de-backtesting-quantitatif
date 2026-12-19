@@ -1,53 +1,53 @@
-from src.features import rendement, z_score_glissant,ecart_type_glissant
+from src.features import calculer_rendements, calculer_z_score_glissant,calculer_ecart_type_glissant
 import src.data_loader
 import pandas as pd
 import pytest as pt
 
 
-def test_rendement1J():
+def test_rendements_sur_plusieurs_periodes():
 
-    fausse_data = pd.DataFrame({"Close":[120,110]},index=pd.to_datetime(["2026-01-01","2026-01-02"]))
+    cours_simules = pd.DataFrame({"Close":[120,110]},index=pd.to_datetime(["2026-01-01","2026-01-02"]))
 
-    rendement_1 = rendement(fausse_data,1)
-    assert rendement_1["rendement"].iloc[1] == (110/120 - 1)
+    rendements_1j = calculer_rendements(cours_simules,1)
+    assert rendements_1j["rendement"].iloc[1] == (110/120 - 1)
 
-    verif_df = pd.DataFrame({"Close":[120,110]},index=pd.to_datetime(["2026-01-01","2026-01-02"]))
-    pd.testing.assert_frame_equal(verif_df,fausse_data)
+    cours_originaux = pd.DataFrame({"Close":[120,110]},index=pd.to_datetime(["2026-01-01","2026-01-02"]))
+    pd.testing.assert_frame_equal(cours_originaux,cours_simules)
 
-    fausse_data = pd.DataFrame({"Close": list(range(100, 106))},index=pd.bdate_range("2026-01-05", periods=6),)
+    cours_simules = pd.DataFrame({"Close": list(range(100, 106))},index=pd.bdate_range("2026-01-05", periods=6),)
 
-    rendement_5 = rendement(fausse_data,5)
-    assert rendement_5["rendement"].iloc[5] == pt.approx(0.05)
+    rendements_5j = calculer_rendements(cours_simules,5)
+    assert rendements_5j["rendement"].iloc[5] == pt.approx(0.05)
 
-    verif_df = pd.DataFrame({"Close": list(range(100, 106))},index=pd.bdate_range("2026-01-05", periods=6),)
-    pd.testing.assert_frame_equal(verif_df,fausse_data)
+    cours_originaux = pd.DataFrame({"Close": list(range(100, 106))},index=pd.bdate_range("2026-01-05", periods=6),)
+    pd.testing.assert_frame_equal(cours_originaux,cours_simules)
 
-    fausse_data = pd.DataFrame({"Close": list(range(100, 131))},index=pd.bdate_range("2026-01-05", periods=31))
+    cours_simules = pd.DataFrame({"Close": list(range(100, 131))},index=pd.bdate_range("2026-01-05", periods=31))
 
-    rendement_30 = rendement(fausse_data,30)
-    assert rendement_30["rendement"].iloc[30] == pt.approx(0.3)
+    rendements_30j = calculer_rendements(cours_simules,30)
+    assert rendements_30j["rendement"].iloc[30] == pt.approx(0.3)
 
-    verif_df = pd.DataFrame({"Close": list(range(100, 131))},index=pd.bdate_range("2026-01-05", periods=31))
-    pd.testing.assert_frame_equal(verif_df,fausse_data)
+    cours_originaux = pd.DataFrame({"Close": list(range(100, 131))},index=pd.bdate_range("2026-01-05", periods=31))
+    pd.testing.assert_frame_equal(cours_originaux,cours_simules)
 
 def test_ecart_type_glissant():
         
-    fausse_data = pd.DataFrame({"Close": [100] * 20 + [125]},index=pd.bdate_range("2026-01-05", periods=21),)
+    cours_simules = pd.DataFrame({"Close": [100] * 20 + [125]},index=pd.bdate_range("2026-01-05", periods=21),)
 
-    ecart_type = ecart_type_glissant(fausse_data)
+    ecart_type = calculer_ecart_type_glissant(cours_simules)
     print(ecart_type)
     assert ecart_type.iloc[-1]==pt.approx(0.0559017)
 
-    verif_df =  pd.DataFrame({"Close": [100] * 20 + [125]},index=pd.bdate_range("2026-01-05", periods=21),)
-    pd.testing.assert_frame_equal(verif_df,fausse_data)
+    cours_originaux =  pd.DataFrame({"Close": [100] * 20 + [125]},index=pd.bdate_range("2026-01-05", periods=21),)
+    pd.testing.assert_frame_equal(cours_originaux,cours_simules)
 
 def test_z_score_glissant():
         
-    fausse_data = pd.DataFrame({"Close": [100] * 20 + [125]},index=pd.bdate_range("2026-01-05", periods=21),)
+    cours_simules = pd.DataFrame({"Close": [100] * 20 + [125]},index=pd.bdate_range("2026-01-05", periods=21),)
 
-    z_score = z_score_glissant(fausse_data)
+    z_score = calculer_z_score_glissant(cours_simules)
     print(z_score)
     assert z_score.iloc[-1]==pt.approx(4.2485292)
 
-    verif_df = pd.DataFrame({"Close": [100] * 20 + [125]},index=pd.bdate_range("2026-01-05", periods=21),)
-    pd.testing.assert_frame_equal(verif_df,fausse_data)
+    cours_originaux = pd.DataFrame({"Close": [100] * 20 + [125]},index=pd.bdate_range("2026-01-05", periods=21),)
+    pd.testing.assert_frame_equal(cours_originaux,cours_simules)

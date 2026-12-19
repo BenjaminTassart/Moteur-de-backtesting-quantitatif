@@ -4,7 +4,7 @@ import pytest as pt
 
 def test_moteur_simulation():
 
-    fausse_data = pd.DataFrame(
+    cours_simules = pd.DataFrame(
     {
         "Close" : [
             100 , 110 , 99 , 118.80
@@ -15,29 +15,29 @@ def test_moteur_simulation():
     
     )
 
-    frais_marche_pourcentage = 0.01
-    frais_marche_somme = 0
-    somme_argent = 1000
+    taux_frais = 0.01
+    frais_fixes = 0
+    capital_initial = 1000
 
-    signal1 = [1, 1, 0, 0]
-    signal2 = [1, 0, 0, 0]
-    signal3 = [0, 0, 0, 0]
-    signal4 = [0, 0, 0, 1]
+    signaux_position_2j = [1, 1, 0, 0]
+    signaux_position_1j = [1, 0, 0, 0]
+    signaux_sans_position = [0, 0, 0, 0]
+    signaux_entree_finale = [0, 0, 0, 1]
 
-    resultat1 = [1000 , 1089 , 980.10 , 970.299]
-    resultat2 = [1000 , 1089 , 1078.11 , 1078.11]
-    resultat3 = [1000 , 1000 , 1000 , 1000]
-    resultat4 = [1000 , 1000 , 1000 , 1000]
+    capital_attendu_position_2j = [1000 , 1089 , 980.10 , 970.299]
+    capital_attendu_position_1j = [1000 , 1089 , 1078.11 , 1078.11]
+    capital_attendu_sans_position = [1000 , 1000 , 1000 , 1000]
+    capital_attendu_entree_finale = [1000 , 1000 , 1000 , 1000]
 
-    performance1 = ms.calcul_perdormance(fausse_data,frais_marche_pourcentage,frais_marche_somme,signal1,somme_argent)
-    performance2 = ms.calcul_perdormance(fausse_data,frais_marche_pourcentage,frais_marche_somme,signal2,somme_argent)
-    performance3 = ms.calcul_perdormance(fausse_data,frais_marche_pourcentage,frais_marche_somme,signal3,somme_argent)
-    performance4 = ms.calcul_perdormance(fausse_data,frais_marche_pourcentage,frais_marche_somme,signal4,somme_argent)
+    capital_simule_position_2j = ms.simuler_evolution_capital(cours_simules,taux_frais,frais_fixes,signaux_position_2j,capital_initial)
+    capital_simule_position_1j = ms.simuler_evolution_capital(cours_simules,taux_frais,frais_fixes,signaux_position_1j,capital_initial)
+    capital_simule_sans_position = ms.simuler_evolution_capital(cours_simules,taux_frais,frais_fixes,signaux_sans_position,capital_initial)
+    capital_simule_entree_finale = ms.simuler_evolution_capital(cours_simules,taux_frais,frais_fixes,signaux_entree_finale,capital_initial)
 
-    assert len(performance1) == len(performance2) == len(performance3) == len(performance4) == 4    
+    assert len(capital_simule_position_2j) == len(capital_simule_position_1j) == len(capital_simule_sans_position) == len(capital_simule_entree_finale) == 4    
 
-    for i in range(len(resultat1)):
-        assert pt.approx(performance1[i]) == resultat1[i]
-        assert pt.approx(performance2[i]) == resultat2[i]
-        assert pt.approx(performance3[i]) == resultat3[i]
-        assert pt.approx(performance4[i]) == resultat4[i]
+    for indice_seance in range(len(capital_attendu_position_2j)):
+        assert pt.approx(capital_simule_position_2j[indice_seance]) == capital_attendu_position_2j[indice_seance]
+        assert pt.approx(capital_simule_position_1j[indice_seance]) == capital_attendu_position_1j[indice_seance]
+        assert pt.approx(capital_simule_sans_position[indice_seance]) == capital_attendu_sans_position[indice_seance]
+        assert pt.approx(capital_simule_entree_finale[indice_seance]) == capital_attendu_entree_finale[indice_seance]
