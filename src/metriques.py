@@ -51,14 +51,16 @@ def turnover(signaux):
     if len(signaux) < 2:
         return 0
     
-    cumul_turnover = signaux[0]
-    turnover = 0
+    positions = [0]
+    for i in range(len(signaux) - 1):
+        positions.append(signaux[i])
 
-    for i in range(len(signaux)-1):
-        cumul_turnover += turnover
-        if signaux[i] != signaux[i+1]:
-            turnover = sqrt((signaux[i] - signaux[i+1])**2)
-        else :
-            turnover = 0
+    nombre_changements = 0
+    for i in range(1, len(positions)):
+        position_veille = positions[i - 1]
+        position_aujourdhui = positions[i]
 
-    return cumul_turnover * 100
+        if position_aujourdhui != position_veille:
+            nombre_changements += 1
+
+    return nombre_changements
